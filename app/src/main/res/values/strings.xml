@@ -1,5 +1,8 @@
 <resources>
     <string name="app_name">WheaterApp</string>
-    <string name="tab_text_1">Tab 1</string>
-    <string name="tab_text_2">Tab 2</string>
+    <string name="tab_text_1">Météo du jour</string>
+    <string name="tab_text_2">5 prochains jours</string>
+    <string name="page_title">Météo</string>
+    <string name="favorite_title">Favoris</string>
+    <string name="search_title">Rechercher</string>
 </resources>
