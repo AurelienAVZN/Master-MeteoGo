@@ -1,4 +1,8 @@
 package edu.uga.miage.wheaterapp.back.tools;
 
-public class EncodingTest {
+/**
+ *
+ */
+public class DateTimeTest {
+
 }

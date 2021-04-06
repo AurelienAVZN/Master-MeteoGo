@@ -1,4 +1,4 @@
-package edu.uga.miage.wheaterapp.back.weather;
+package edu.uga.miage.wheaterapp.back.weather.enumeration;
 
 /**
  * This enumeration is for to get in memeory all the
