@@ -1,4 +1,4 @@
-package edu.uga.miage.wheaterapp.back.tools;
+package edu.uga.miage.wheaterapp.back.tools.enumeration;
 
 /**
  * This enumeration is used to list the different Enconding

@@ -1,5 +1,7 @@
 package edu.uga.miage.wheaterapp.back.tools;
 
+import edu.uga.miage.wheaterapp.back.tools.enumeration.Encoding;
+
 /**
  * A class which allows to encode and decode data used by the
  * mobile app (exemple data for the connection to APIs, etc...)
