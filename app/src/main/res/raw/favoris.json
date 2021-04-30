@@ -1,0 +1,16 @@
+{
+  "favoris": [
+    {
+      "id": 3014728,
+      "name": "Grenoble",
+      "country": "FR",
+      "state": "Rhone-Alpes"
+    },
+    {
+      "id": 6359304,
+      "name": "Madrid",
+      "country": "ES",
+      "state" : ""
+    }
+  ]
+}

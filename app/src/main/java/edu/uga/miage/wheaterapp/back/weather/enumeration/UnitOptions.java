@@ -13,7 +13,8 @@ package edu.uga.miage.wheaterapp.back.weather.enumeration;
 public enum UnitOptions {
     STANDARD("standard"),
     METRIC("metric"),
-    IMPERIAL("imperial");
+    IMPERIAL("imperial"),
+    NONE("none");
 
     private String code;
 

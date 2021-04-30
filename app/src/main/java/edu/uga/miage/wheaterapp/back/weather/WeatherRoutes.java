@@ -1,12 +1,14 @@
 package edu.uga.miage.wheaterapp.back.weather;
 
 import com.google.gson.JsonObject;
-import org.json.JSONObject;
 import java.net.HttpURLConnection;
-
+import edu.uga.miage.wheaterapp.back.Interfaces.IQuery;
 import edu.uga.miage.wheaterapp.back.tools.logger.LogHelper;
+import edu.uga.miage.wheaterapp.back.tools.support.JsonHelper;
 import edu.uga.miage.wheaterapp.back.tools.support.StringHelper;
 import edu.uga.miage.wheaterapp.back.tools.http.HttpHelper;
+import edu.uga.miage.wheaterapp.back.weather.api.response.ForecastResponse;
+import edu.uga.miage.wheaterapp.back.weather.api.response.WeatherResponse;
 
 /**
  * This class is here in order to allow the rest of the application
@@ -20,40 +22,37 @@ import edu.uga.miage.wheaterapp.back.tools.http.HttpHelper;
  */
 public final class WeatherRoutes {
     private static String apiBase = "http://api.openweathermap.org/data/2.5/weather?q=";
-    private static String apiForecast = "http://api.openweathermap.org/data/2.5/forecast?q=";
+    private static String apiOneCall = "https://api.openweathermap.org/data/2.5/onecall";
+    private static String apiDaily16 = "https://api.openweathermap.org/data/2.5/forecast/daily?q=";
     private static final String WEATHER_API_ID = "c03eaf8d897dda83b4b78f0eba552ea2";
     private static final String DEFAULT_CITY = "Grenoble";
     private static final String DEFAULT_COUNTRY = "fr";
 
-    /* *************************************************** */
-    /* ALL THE ROUTES TO GET THE CURRENT WEATHER OF A CITY */
-    /* **************************************************  */
-    public static JsonObject cuCityWeather(String town) throws Exception{
+    private static JsonObject GETAPI(IQuery query){
+        HttpURLConnection http = null;
+        if(!query.isEmpty()) http = HttpHelper.httpRequest(query.toStringQuery() + WEATHER_API_ID);
+        else LogHelper.Warning("Query null ou vide... Annulation de la requête Http !");
+        return HttpHelper.treatRequest(http);
+    }
+
+    public static WeatherResponse GETCityCurrentWeather(IQuery query) {
+        JsonObject response = GETAPI(query);
+        return (WeatherResponse) JsonHelper.JsonToObject(response, WeatherResponse.class);
+    }
+
+    public static ForecastResponse GETCityForecast(IQuery query){
+        JsonObject response = GETAPI(query);
+        return (ForecastResponse)JsonHelper.JsonToObject(response, ForecastResponse.class);
+    }
+
+    @Deprecated
+    public static JsonObject GETCityCurrentWeather(String town) {
         HttpURLConnection http = null;
         if(StringHelper.isNullOrWhiteSpace(town)){
             LogHelper.Info("Champ town vide ! Chargement de la ville par defaut...");
             http = HttpHelper.httpRequest(apiBase + DEFAULT_CITY + "," + DEFAULT_COUNTRY + "&appid=" + WEATHER_API_ID);
         }
         else{ http = HttpHelper.httpRequest(apiBase + town + "&appid=" + WEATHER_API_ID); }
-        return HttpHelper.treatRequest(http);
-    }
-
-    public static JsonObject cuCityWeather(String town, String countryCode) throws Exception{
-        HttpURLConnection http = null;
-        if(!StringHelper.isNullOrWhiteSpace(town)){
-            String options = StringHelper.isNullOrWhiteSpace(countryCode) ? "" : ","+countryCode;
-            http = HttpHelper.httpRequest(apiBase + town + countryCode + "&appid=" + WEATHER_API_ID);
-        }
-        else{ LogHelper.Warning("Le champ town n'est pas renseigne. Risque de resultat null !"); }
-        return HttpHelper.treatRequest(http);
-    }
-
-    public static JsonObject cuCityWeather(String town, String countryCode, String stateCode) throws Exception{
-        HttpURLConnection http = null;
-        if(!StringHelper.isNullOrWhiteSpace(town)){
-
-        }
-        else{ LogHelper.Warning("Le champ town n'est pas renseigne. Risque de resultat null !"); }
         return HttpHelper.treatRequest(http);
     }
 }

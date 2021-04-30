@@ -59,7 +59,7 @@ public class StringHelperTest {
     @Tag("Reader") @Timeout(1)
     @DisplayName("Test récupération String dans un Stream")
     @ValueSource(strings = {"Bonjours à tous", "Ceci est un phrase test afin de tester la lecture de stream"})
-    void testStreamToString(final String text) throws IOException {
+    void testStreamToString(final String text) {
         InputStream testStream = new ByteArrayInputStream(text.getBytes());
         String result = StringHelper.streamToString(testStream);
         assertEquals(text, result);

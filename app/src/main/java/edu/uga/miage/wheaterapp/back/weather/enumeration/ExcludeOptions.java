@@ -13,7 +13,8 @@ public enum ExcludeOptions {
     MINUTELY("minutely"),
     HOURLY("hourly"),
     DAILY("daily"),
-    ALERTS("alerts");
+    ALERTS("alerts"),
+    NONE("none");
 
     private String code;
 

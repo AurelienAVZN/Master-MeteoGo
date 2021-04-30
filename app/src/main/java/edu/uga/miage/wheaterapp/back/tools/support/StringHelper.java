@@ -1,7 +1,6 @@
 package edu.uga.miage.wheaterapp.back.tools.support;
 
 import java.io.BufferedReader;
-import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 
@@ -21,7 +20,7 @@ public class StringHelper {
             BufferedReader reader = new BufferedReader(new InputStreamReader(stream));
             while ((line = reader.readLine()) != null) { result += line; }
         }
-        catch (Exception e){ LogHelper.Error("", e); }
+        catch (Exception e){ LogHelper.Error("Erreur lors du parsage du stream !", e); }
         return result;
     }
 
@@ -36,10 +35,37 @@ public class StringHelper {
         return result;
     }
 
+    /**
+     * Return true is all the list is null or empty
+     * @param texts
+     * @return
+     */
+    public static boolean listIsNullOrEmpty(String... texts){
+        boolean result = true;
+        for(String text: texts){
+            if(result){ result = isNullOrEmpty(text); }
+        }
+        return result;
+    }
+
+    public static boolean listIsNullOrWhiteSpace(String... texts){
+        boolean result = true;
+        for(String text: texts){
+            if(result){ result = isNullOrWhiteSpace(text); }
+        }
+        return result;
+    }
+
     //TODO Ajouter le test unitaire de la fonction dans la classe test associée
     public static String exceptionToString(Exception e){
-        String result = e.getMessage() + "\n";
-        for(StackTraceElement trace: e.getStackTrace()){ result += trace + "\n"; }
+        String result = e + "\n";
+        for(int i = 0; i < 15 ; i++){ result += "at. " + e.getStackTrace()[i] + "\n"; }
+        return result;
+    }
+
+    public static String throwableToString(Throwable t){
+        String result = "";
+        for(int i = 0; i < 15 ; i++){ result += "at. " + t.getStackTrace()[i] + "\n"; }
         return result;
     }
 }
