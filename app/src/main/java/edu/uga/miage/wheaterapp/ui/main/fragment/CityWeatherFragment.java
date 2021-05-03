@@ -2,7 +2,6 @@ package edu.uga.miage.wheaterapp.ui.main.fragment;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
-import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -18,7 +17,6 @@ import edu.uga.miage.wheaterapp.back.weather.api.retrofit.WeatherClient;
 import edu.uga.miage.wheaterapp.back.weather.api.retrofit.WeatherService;
 import edu.uga.miage.wheaterapp.back.weather.object.Main;
 import edu.uga.miage.wheaterapp.back.weather.object.Wind;
-import edu.uga.miage.wheaterapp.back.weather.profilManager.Profil;
 import edu.uga.miage.wheaterapp.back.weather.profilManager.Ville;
 import edu.uga.miage.wheaterapp.ui.main.activity.HomeActivity;
 import edu.uga.miage.wheaterapp.ui.main.helper.FavorisIconHelper;
@@ -52,7 +50,6 @@ public class CityWeatherFragment extends Fragment {
         tempActuel = view.findViewById(R.id.temp_actuel);
         imgMeteo = view.findViewById(R.id.imgMeteo);
         refreshIcon = view.findViewById(R.id.refreshIcon);
-
         tempRessentie = view.findViewById(R.id.tempRessentie);
         humidity = view.findViewById(R.id.humidity);
         windSpeed = view.findViewById(R.id.windSpeed);
@@ -60,7 +57,8 @@ public class CityWeatherFragment extends Fragment {
         airPressure = view.findViewById(R.id.airPressure);
 
         //TRAITEMENT SUR LES ELEMENTS
-        setData(); setClickListeners();
+        if(((HomeActivity)getActivity()).getCurrentWeather() != null) setData();
+        setClickListeners();
         return view;
     }
 
@@ -80,25 +78,9 @@ public class CityWeatherFragment extends Fragment {
     private void setClickListeners(){
         favorisIcon.setOnClickListener(v -> {
             FavorisIconHelper.changeIcon(getActivity().getApplicationContext(), favorisIcon, WeatherResponseToVille());
-            /*changeFavorisIcon();*/
         });
         refreshIcon.setOnClickListener(v -> { refresh(); });
     }
-
-    /*private void changeFavorisIcon(){
-        int drawable;
-        if(favorisIcon.getTag() == null ||((int)favorisIcon.getTag()) == 0){
-            favorisIcon.setTag(1);
-            drawable = android.R.drawable.btn_star_big_on;
-            Profil.getInstance().addFavoris(WeatherResponseToVille());
-        }
-        else {
-            favorisIcon.setTag(0);
-            drawable = android.R.drawable.btn_star_big_off;
-            Profil.getInstance().deleteFavorisById(WeatherResponseToVille());
-        }
-        favorisIcon.setImageDrawable(ContextCompat.getDrawable(getActivity().getApplicationContext(), drawable));
-    }*/
 
     private Ville WeatherResponseToVille(){
         WeatherResponse cityWeather = ((HomeActivity)getActivity()).getCurrentWeather();

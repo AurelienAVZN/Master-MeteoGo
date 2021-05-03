@@ -60,9 +60,11 @@ public class ForecastFragment extends Fragment {
     }
 
     private java.util.List<List> getWeatherList(){
-       List[] weathers = ((HomeActivity)getActivity()).getForecastWeather().getList();
-        ArrayList<List> result = new ArrayList<>();
-       for (List l: weathers){ result.add(l); }
+       ArrayList<List> result = new ArrayList<>();
+       if(((HomeActivity)getActivity()).getForecastWeather() != null){
+           List[] weathers = ((HomeActivity)getActivity()).getForecastWeather().getList();
+           for (List l: weathers){ result.add(l); }
+       }
        return result;
     }
 }
