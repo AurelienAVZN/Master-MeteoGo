@@ -2,7 +2,6 @@ package edu.uga.miage.wheaterapp.back.weather.api.query;
 
 import com.google.gson.JsonObject;
 import edu.uga.miage.wheaterapp.back.tools.support.JsonHelper;
-import edu.uga.miage.wheaterapp.back.weather.enumeration.UnitOptions;
 
 public class WeatherQuery extends CommonQuery {
     private final String API_URL = "http://api.openweathermap.org/data/2.5/weather?";
@@ -11,7 +10,7 @@ public class WeatherQuery extends CommonQuery {
 
     public WeatherQuery(String town, String stateCode, String cityCode){ super(town, stateCode, cityCode); }
 
-    public WeatherQuery(double longitude, double latitude, UnitOptions units){ super(longitude, latitude, units); }
+    public WeatherQuery(double longitude, double latitude){ super(longitude, latitude); }
 
     /**{@inheritDoc}**/
     @Override

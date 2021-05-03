@@ -1,17 +1,14 @@
 package edu.uga.miage.wheaterapp.back.weather.api.query;
 
 import com.google.gson.JsonObject;
-
 import edu.uga.miage.wheaterapp.back.Interfaces.IQuery;
 import edu.uga.miage.wheaterapp.back.tools.support.StringHelper;
-import edu.uga.miage.wheaterapp.back.weather.enumeration.ExcludeOptions;
-import edu.uga.miage.wheaterapp.back.weather.enumeration.UnitOptions;
 
 public abstract class CommonQuery implements IQuery {
     private int id;
     private String town = null; private String stateCode = null; private String cityCode = null;
     private double longitude = 0.0d; private double latitude = 0.0d;
-    private UnitOptions units = UnitOptions.METRIC;
+    private final String UNITE = "metric";
 
     public CommonQuery(int id){this.id = id;}
 
@@ -19,14 +16,6 @@ public abstract class CommonQuery implements IQuery {
 
     public CommonQuery(String town, String stateCode, String cityCode){
         this.town = town; this.stateCode = stateCode; this.cityCode = cityCode;
-    }
-
-    public CommonQuery(String town, String stateCode, String cityCode, UnitOptions units){
-        this.town = town;this.stateCode = stateCode; this.cityCode = cityCode;
-    }
-
-    public CommonQuery(double longitude, double latitude, UnitOptions units){
-        this.longitude = longitude; this.latitude = latitude;
     }
 
     public String concatCityData(){
@@ -60,7 +49,7 @@ public abstract class CommonQuery implements IQuery {
     @Override
     public boolean haveId(){ return id != 0;}
 
-    public String getUnitString(){ return units.getCode();}
+    public String getUnitString(){ return UNITE;}
 
     public abstract JsonObject toJson();
 
