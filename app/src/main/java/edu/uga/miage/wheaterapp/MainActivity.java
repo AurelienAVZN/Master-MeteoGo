@@ -13,6 +13,7 @@ import edu.uga.miage.wheaterapp.back.weather.api.query.ForecastQuery;
 import edu.uga.miage.wheaterapp.back.weather.api.query.WeatherQuery;
 import edu.uga.miage.wheaterapp.back.weather.api.response.*;
 import edu.uga.miage.wheaterapp.ui.main.activity.HomeActivity;
+import edu.uga.miage.wheaterapp.ui.main.helper.ActivityHelper;
 
 public class MainActivity extends AppCompatActivity {
     private WeatherResponse weatherResponse;
@@ -48,6 +49,13 @@ public class MainActivity extends AppCompatActivity {
             intent.putExtra("defaultForecastWeather", forecastResponse);
             startActivity(intent);
         };
+    }
+
+    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
+        finishAffinity();
+        System.exit(0);
     }
 
     private void getWeatherData(Runnable runnable){
