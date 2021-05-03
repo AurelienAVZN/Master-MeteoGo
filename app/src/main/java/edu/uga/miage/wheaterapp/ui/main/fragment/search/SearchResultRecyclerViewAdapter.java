@@ -5,9 +5,11 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import edu.uga.miage.wheaterapp.R;
+import edu.uga.miage.wheaterapp.back.weather.enumeration.CountryEnum;
 import edu.uga.miage.wheaterapp.back.weather.profilManager.Ville;
 
 import java.util.ArrayList;
@@ -30,15 +32,20 @@ public class SearchResultRecyclerViewAdapter extends RecyclerView.Adapter<Search
 
     @Override
     public void onBindViewHolder(final ViewHolder holder, int position) {
+        CountryEnum country = CountryEnum.getCountryFromValue(getCityCountry(position));
         holder.mItem = mValues.get(position);
-        holder.mIdView.setText(""+mValues.get(position).getId());
         holder.mContentView.setText(mValues.get(position).getName());
+        if(country.getCode().equals("UKN")) holder.mIdView.setText(getCityCountry(position));
+        else holder.mIdView.setText(country.getLibelle());
+        holder.flagView.setImageResource(country.getFlag());
     }
 
     @Override
     public int getItemCount() {
         return mValues.size();
     }
+
+    private String getCityCountry(int position){ return mValues.get(position).getCountry(); }
 
     public void filter(String charText) {
         charText = charText.toLowerCase(Locale.getDefault());
@@ -54,13 +61,15 @@ public class SearchResultRecyclerViewAdapter extends RecyclerView.Adapter<Search
         public final View mView;
         public final TextView mIdView;
         public final TextView mContentView;
+        public final ImageView flagView;
         public Ville mItem;
 
         public ViewHolder(View view) {
             super(view);
             mView = view;
-            mIdView = (TextView) view.findViewById(R.id.item_number);
-            mContentView = (TextView) view.findViewById(R.id.content);
+            mIdView = (TextView) view.findViewById(R.id.cityNameHisto);
+            mContentView = (TextView) view.findViewById(R.id.cityDetailsHisto);
+            flagView = (ImageView) view.findViewById(R.id.FlagHisto);
         }
 
         @Override
