@@ -63,8 +63,8 @@ public class MainActivity extends AppCompatActivity {
         thread.setDaemon(true); thread.start();
         try{
             //ONLY FOR DEBUG
-            thread.join();
-            //thread.join(1000);
+            //thread.join();
+            thread.join(1000);
         }
         catch (InterruptedException e) { LogHelper.Error("Erreur lors de l'attente du Thread" + thread.getName(), e);}
     }
