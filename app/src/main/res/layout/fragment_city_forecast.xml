@@ -47,7 +47,7 @@
                 android:layout_height="45dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:src="@drawable/starempty"
+                android:src="@android:drawable/btn_star_big_off"
                 android:layout_marginRight="16dp"/>
         </LinearLayout>
 

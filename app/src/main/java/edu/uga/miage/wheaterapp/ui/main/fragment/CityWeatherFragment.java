@@ -2,6 +2,7 @@ package edu.uga.miage.wheaterapp.ui.main.fragment;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -9,7 +10,6 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import edu.uga.miage.wheaterapp.R;
 import edu.uga.miage.wheaterapp.back.tools.logger.LogHelper;
 import edu.uga.miage.wheaterapp.back.tools.support.StringHelper;
@@ -21,6 +21,7 @@ import edu.uga.miage.wheaterapp.back.weather.object.Wind;
 import edu.uga.miage.wheaterapp.back.weather.profilManager.Profil;
 import edu.uga.miage.wheaterapp.back.weather.profilManager.Ville;
 import edu.uga.miage.wheaterapp.ui.main.activity.HomeActivity;
+import edu.uga.miage.wheaterapp.ui.main.helper.FavorisIconHelper;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -73,36 +74,31 @@ public class CityWeatherFragment extends Fragment {
         windSpeed.setText(getWind().getSpeed() + " m/s");
         airPressure.setText(""+getMain().getPressure());
         visibility.setText(""+getVisibility());
-        if(Profil.getInstance().inFavoris(WeatherResponseToVille())){
-            favorisIcon.setTag(R.drawable.star);
-            favorisIcon.setImageResource(R.drawable.star);
-        }
-        else {
-            favorisIcon.setTag(R.drawable.starempty);
-            favorisIcon.setImageResource(R.drawable.starempty);
-        }
+        FavorisIconHelper.initIcon(getActivity().getApplicationContext(), favorisIcon, WeatherResponseToVille());
     }
 
     private void setClickListeners(){
         favorisIcon.setOnClickListener(v -> {
-            Integer integer = (Integer)favorisIcon.getTag();
-            integer = integer == null ? 0 : integer;
-            switch (integer){
-                case R.drawable.star:
-                    favorisIcon.setTag(R.drawable.starempty);
-                    favorisIcon.setImageResource(R.drawable.starempty);
-                    Profil.getInstance().deleteFavorisById(WeatherResponseToVille());
-                    break;
-                case R.drawable.starempty:
-                    favorisIcon.setTag(R.drawable.star);
-                    favorisIcon.setImageResource(R.drawable.star);
-                    Profil.getInstance().addFavoris(WeatherResponseToVille());
-                    break;
-                default: break;
-            }
+            FavorisIconHelper.changeIcon(getActivity().getApplicationContext(), favorisIcon, WeatherResponseToVille());
+            /*changeFavorisIcon();*/
         });
         refreshIcon.setOnClickListener(v -> { refresh(); });
     }
+
+    /*private void changeFavorisIcon(){
+        int drawable;
+        if(favorisIcon.getTag() == null ||((int)favorisIcon.getTag()) == 0){
+            favorisIcon.setTag(1);
+            drawable = android.R.drawable.btn_star_big_on;
+            Profil.getInstance().addFavoris(WeatherResponseToVille());
+        }
+        else {
+            favorisIcon.setTag(0);
+            drawable = android.R.drawable.btn_star_big_off;
+            Profil.getInstance().deleteFavorisById(WeatherResponseToVille());
+        }
+        favorisIcon.setImageDrawable(ContextCompat.getDrawable(getActivity().getApplicationContext(), drawable));
+    }*/
 
     private Ville WeatherResponseToVille(){
         WeatherResponse cityWeather = ((HomeActivity)getActivity()).getCurrentWeather();
@@ -128,11 +124,11 @@ public class CityWeatherFragment extends Fragment {
             public void onResponse(Call<WeatherResponse> call, Response<WeatherResponse> response) {
                 if(response.isSuccessful() && response.body() != null){
                     ((HomeActivity)getActivity()).setCurrentWeather(response.body()); setData();
-                    Toast.makeText(getActivity().getApplicationContext(), "Rafraichissement réussi !", Toast.LENGTH_LONG); //Fonctionne pas ????
+                    Toast.makeText(getContext(), "Rafraichissement réussi !", Toast.LENGTH_LONG); //Fonctionne pas ????
                 }
                 else {
                     LogHelper.Warning("(CurrentWeather) Oops something wrong !");
-                    Toast.makeText(getActivity().getApplicationContext(), "Erreur Rafraichissement !", Toast.LENGTH_LONG); //Fonctionne pas ????
+                    Toast.makeText(getContext(), "Erreur Rafraichissement !", Toast.LENGTH_LONG); //Fonctionne pas ????
                 }
             }
 
@@ -140,7 +136,7 @@ public class CityWeatherFragment extends Fragment {
             public void onFailure(Call<WeatherResponse> call, Throwable t) {
                 LogHelper.Error("(CurrentWeather) Impossible de charger les donnees de la ville !");
                 System.out.print(StringHelper.throwableToString(t));
-                Toast.makeText(getActivity().getApplicationContext(), "Erreur Rafraichissement !", Toast.LENGTH_LONG); //Fonctionne pas ????
+                Toast.makeText(getContext(), "Erreur Rafraichissement !", Toast.LENGTH_LONG); //Fonctionne pas ????
             }
         });
     }

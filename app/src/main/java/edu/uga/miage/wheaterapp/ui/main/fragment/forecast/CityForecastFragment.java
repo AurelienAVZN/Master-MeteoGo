@@ -2,6 +2,8 @@ package edu.uga.miage.wheaterapp.ui.main.fragment.forecast;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
+
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
@@ -23,6 +25,7 @@ import edu.uga.miage.wheaterapp.back.weather.object.List;
 import edu.uga.miage.wheaterapp.back.weather.profilManager.Profil;
 import edu.uga.miage.wheaterapp.back.weather.profilManager.Ville;
 import edu.uga.miage.wheaterapp.ui.main.activity.HomeActivity;
+import edu.uga.miage.wheaterapp.ui.main.helper.FavorisIconHelper;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -66,33 +69,12 @@ public class CityForecastFragment extends Fragment {
 
     private void setData(){
         cityName.setText(getCityName());
-        if(Profil.getInstance().inFavoris(forecastResponseToVille())){
-            favorisIcon.setTag(R.drawable.star);
-            favorisIcon.setImageResource(R.drawable.star);
-        }
-        else {
-            favorisIcon.setTag(R.drawable.starempty);
-            favorisIcon.setImageResource(R.drawable.starempty);
-        }
+        FavorisIconHelper.initIcon(getActivity().getApplicationContext(), favorisIcon, forecastResponseToVille());
     }
 
     private void setClickListeners(){
         favorisIcon.setOnClickListener(v -> {
-            Integer integer = (Integer)favorisIcon.getTag();
-            integer = integer == null ? 0 : integer;
-            switch (integer){
-                case R.drawable.star:
-                    favorisIcon.setTag(R.drawable.starempty);
-                    favorisIcon.setImageResource(R.drawable.starempty);
-                    Profil.getInstance().deleteFavorisById(forecastResponseToVille());
-                    break;
-                case R.drawable.starempty:
-                    favorisIcon.setTag(R.drawable.star);
-                    favorisIcon.setImageResource(R.drawable.star);
-                    Profil.getInstance().addFavoris(forecastResponseToVille());
-                    break;
-                default: break;
-            }
+            FavorisIconHelper.changeIcon(getActivity().getApplicationContext(), favorisIcon, forecastResponseToVille());
         });
         refreshIcon.setOnClickListener(v -> { refresh(); });
     }

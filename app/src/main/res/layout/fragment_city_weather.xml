@@ -221,7 +221,7 @@
             android:layout_height="45dp"
             android:clickable="true"
             android:focusable="true"
-            android:src="@drawable/starempty"
+            android:src="@android:drawable/btn_star_big_off"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.956"

@@ -65,9 +65,9 @@
                 android:layout_marginTop="5dp"
                 android:layout_marginRight="16dp"
                 android:clickable="true"
-                app:srcCompat="@drawable/star"
                 android:contentDescription="@string/description"
-                android:focusable="true" />
+                android:focusable="true"
+                app:srcCompat="@android:drawable/ic_menu_delete" />
 
         </LinearLayout>
 
