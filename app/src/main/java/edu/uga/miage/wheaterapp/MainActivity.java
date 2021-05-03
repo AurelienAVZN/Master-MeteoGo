@@ -28,16 +28,18 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void init(){
-        Initializer.initialize(this);
+        Initializer.initialize(this, weatherResponse, forecastResponse);
         LogHelper.Info("Chargement de la ville intiale...");
-        getWeatherData(() -> {
+        weatherResponse = Initializer.loadingCurrentWeather();
+        forecastResponse = Initializer.loadingForecastWeather();
+        /*getWeatherData(() -> {
             CommonQuery query = new WeatherQuery(3014728);
             weatherResponse = WeatherRoutes.GETCityCurrentWeather(query);
         });
         getWeatherData(() -> {
             CommonQuery query = new ForecastQuery(3014728);
             forecastResponse = WeatherRoutes.GETCityForecast(query);
-        });
+        });*/
     }
 
     private Runnable changeActivity(){
