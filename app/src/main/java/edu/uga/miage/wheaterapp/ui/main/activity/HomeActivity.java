@@ -28,6 +28,7 @@ import edu.uga.miage.wheaterapp.back.weather.profilManager.Ville;
 import edu.uga.miage.wheaterapp.ui.main.fragment.forecast.CityForecastFragment;
 import edu.uga.miage.wheaterapp.ui.main.fragment.CityWeatherFragment;
 import edu.uga.miage.wheaterapp.ui.main.fragment.search.SearchFragment;
+import edu.uga.miage.wheaterapp.ui.main.helper.ActivityHelper;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -81,7 +82,7 @@ public class HomeActivity extends AppCompatActivity {
             case R.id.searchButton: changedFragment(new SearchFragment(), true); break;
             case R.id.optionsbutton: Toast.makeText(this, "Non disponible actullement", Toast.LENGTH_LONG);break;
             case R.id.profilButton: Toast.makeText(this, "Non disponible actullement", Toast.LENGTH_LONG);break;
-            case R.id.exitButton : exitApp(); break;
+            case R.id.exitButton : ActivityHelper.exitApp(this, HomeActivity.this); break;
             default: break;
         }
         return true;
@@ -91,7 +92,7 @@ public class HomeActivity extends AppCompatActivity {
     public void onBackPressed(){
         int count = getSupportFragmentManager().getBackStackEntryCount();
         if(count != 0) getSupportFragmentManager().popBackStack();
-        else exitApp();
+        else ActivityHelper.exitApp(this, HomeActivity.this);
     }
 
     @Override
@@ -116,23 +117,6 @@ public class HomeActivity extends AppCompatActivity {
     private void initFragment(){
         CityWeatherFragment cityWeatherFragment = CityWeatherFragment.newInstance();
         changedFragment(cityWeatherFragment, false);
-    }
-
-    private void exitApp(){
-        AlertDialog.Builder builder = new AlertDialog.Builder(HomeActivity.this);
-        builder.setTitle(R.string.app_name);
-        builder.setIcon(R.drawable.little_icon);
-        builder.setMessage("Voulez-vous quitter l'application ?").setCancelable(false)
-                .setPositiveButton("Oui", (dialog, which) -> {
-                    //TODO Faire sauvegarde favoris/profil
-                    finishAffinity();
-                    System.exit(0);
-                })
-                .setNegativeButton("Non", (dialog, which) -> {
-                    dialog.cancel();
-                });
-        AlertDialog alert = builder.create();
-        alert.show();
     }
 
     private void changedFragment(Fragment fragment, boolean addToBackStack){
