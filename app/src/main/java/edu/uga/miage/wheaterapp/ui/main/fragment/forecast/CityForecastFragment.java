@@ -52,7 +52,8 @@ public class CityForecastFragment extends Fragment {
         refreshIcon = view.findViewById(R.id.refreshForecast);
         cityName = view.findViewById(R.id.cityForecast);
         //TRAITEMENT SUR LES ELEMENTS
-        setData(); setClickListeners(); initFragment();
+        if(((HomeActivity)getActivity()).getForecastWeather() != null) setData();
+        setClickListeners(); initFragment();
         return view;
     }
 
