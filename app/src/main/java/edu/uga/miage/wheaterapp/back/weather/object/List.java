@@ -1,6 +1,8 @@
 package edu.uga.miage.wheaterapp.back.weather.object;
 
-public class List {
+import java.io.Serializable;
+
+public class List implements Serializable {
     private long dt; private Main main; private Weather[] weather;
     private Cloud clouds; private Wind wind; private int visibility;
     private float pop; private Rain rain; private System sys;

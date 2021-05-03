@@ -56,10 +56,10 @@ public class StringHelper {
         return result;
     }
 
-    //TODO Ajouter le test unitaire de la fonction dans la classe test associée
     public static String exceptionToString(Exception e){
         String result = e + "\n";
-        for(int i = 0; i < 15 ; i++){ result += "at. " + e.getStackTrace()[i] + "\n"; }
+        int length = e.getStackTrace().length < 15 ? e.getStackTrace().length : 15;
+        for(int i = 0; i < length ; i++){ result += "at. " + e.getStackTrace()[i] + "\n"; }
         return result;
     }
 

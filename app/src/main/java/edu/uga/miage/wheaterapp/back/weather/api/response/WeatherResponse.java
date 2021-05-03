@@ -1,13 +1,15 @@
 package edu.uga.miage.wheaterapp.back.weather.api.response;
 
-import edu.uga.miage.wheaterapp.back.object.Point;
+import java.io.Serializable;
+
+import edu.uga.miage.wheaterapp.back.weather.object.Point;
 import edu.uga.miage.wheaterapp.back.weather.object.*;
 import edu.uga.miage.wheaterapp.back.weather.object.System;
 
 /**
  * @author Avanzino Aurélien - Stéphanie Gourdon
  */
-public class WeatherResponse {
+public class WeatherResponse implements Serializable {
     private Point coord; private Weather[] weather;
     private String base; private Main main;
     private int visibility; private Wind wind;

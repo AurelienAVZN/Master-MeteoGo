@@ -1,6 +1,8 @@
 package edu.uga.miage.wheaterapp.back.weather.object;
 
-public class Main {
+import java.io.Serializable;
+
+public class Main implements Serializable {
     private float temp;
     private float feels_like;
     private float temp_max;

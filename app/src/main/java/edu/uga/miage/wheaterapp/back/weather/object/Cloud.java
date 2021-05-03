@@ -1,6 +1,8 @@
 package edu.uga.miage.wheaterapp.back.weather.object;
 
-public class Cloud {
+import java.io.Serializable;
+
+public class Cloud implements Serializable {
     private int all;
 
     public Cloud(int all){ this.all = all; }

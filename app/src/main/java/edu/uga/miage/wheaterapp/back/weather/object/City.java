@@ -1,8 +1,8 @@
 package edu.uga.miage.wheaterapp.back.weather.object;
 
-import edu.uga.miage.wheaterapp.back.object.Point;
+import java.io.Serializable;
 
-public class City {
+public class City implements Serializable {
     private long id; private String name; private Point coord;
     private String country; private int timezone; private long sunrise;
     private long sunset;

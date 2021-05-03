@@ -5,11 +5,23 @@
         android:id="@+id/favoriteButton"
         android:icon="@drawable/ic_star_24dp"
         android:title="@string/favorite_title"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="ifRoom|collapseActionView" />
 
     <item
         android:id="@+id/searchButton"
         android:icon="@drawable/ic_search_24dp"
         android:title="@string/search_title"
         app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/profilButton"
+        android:title="@string/profil" />
+
+    <item
+        android:id="@+id/optionsbutton"
+        android:title="@string/options" />
+
+    <item
+    android:id="@+id/exitButton"
+    android:title="@string/exit" />
 </menu>

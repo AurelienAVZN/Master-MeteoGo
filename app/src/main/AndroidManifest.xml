@@ -7,29 +7,45 @@
 
     <application
         android:allowBackup="true"
-        android:icon="@drawable/little_icon"
+        android:icon="@mipmap/ic_logo"
         android:label="@string/app_name"
-        android:roundIcon="@drawable/little_icon"
+        android:roundIcon="@mipmap/ic_logo"
         android:supportsRtl="true"
-        android:usesCleartextTraffic="true"
-        android:theme="@style/Theme.WheaterApp">
-        <activity
-            android:name=".ui.main.activity.SearchActivity"
-            android:icon="@drawable/little_icon"/>
+        android:theme="@style/Theme.WheaterApp"
+        android:usesCleartextTraffic="true">
+
+        <service
+            android:name=".ui.main.service.SaveService"
+            android:enabled="true"
+            android:exported="true"></service>
+
+        <activity android:name=".ui.main.activity.ProfilActivity" />
+        <activity android:name=".ui.main.activity.OptionActivity" />
         <activity
             android:name=".ui.main.activity.FavorisActivity"
-            android:icon="@drawable/little_icon"/>
+            android:icon="@mipmap/ic_logo"
+            android:label="@string/app_name" />
         <activity
             android:name=".ui.main.activity.HomeActivity"
-            android:icon="@drawable/little_icon"
-            android:label="WeatherApp"
-            android:theme="@style/Theme.WheaterApp"/>
+            android:icon="@mipmap/ic_logo"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.WheaterApp">
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.app.searchable"
+                android:resource="@xml/search" />
+        </activity>
         <activity
             android:name=".MainActivity"
+            android:icon="@mipmap/ic_logo"
             android:label="@string/app_name"
             android:theme="@style/Theme.WheaterApp.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>

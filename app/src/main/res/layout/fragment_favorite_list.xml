@@ -11,5 +11,5 @@
     android:background="#FFFFFF"
     android:backgroundTint="#FFFFFF"
     app:layoutManager="LinearLayoutManager"
-    tools:context=".ui.main.fragment.FavoriteFragment"
+    tools:context=".ui.main.fragment.favoris.FavoriteFragment"
     tools:listitem="@layout/fragment_favorite" />

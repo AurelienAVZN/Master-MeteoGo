@@ -1,6 +1,8 @@
 package edu.uga.miage.wheaterapp.back.weather.object;
 
-public class Rain {
+import java.io.Serializable;
+
+public class Rain implements Serializable {
     private float threeHours;
 
     public Rain(float threeHours){ this.threeHours = threeHours; }

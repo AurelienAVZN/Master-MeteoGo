@@ -5,7 +5,9 @@ import edu.uga.miage.wheaterapp.back.tools.support.JsonHelper;
 import edu.uga.miage.wheaterapp.back.weather.enumeration.UnitOptions;
 
 public class ForecastQuery extends CommonQuery {
-    private final String API_URL = "http://api.openweathermap.org/data/2.5/forecast?q=";
+    private final String API_URL = "http://api.openweathermap.org/data/2.5/forecast?";
+
+    public ForecastQuery(int id){super(id);}
 
     public ForecastQuery(double longitude, double latitude){ super(longitude, latitude); }
 
@@ -26,6 +28,8 @@ public class ForecastQuery extends CommonQuery {
      **/
     @Override
     public String toStringQuery(){ return API_URL + super.toStringQuery(); }
+
+    public String toStringIdQuery(){return API_URL + super.toStringIdQuery(); }
 
     /**{@inheritDoc}**/
     @Override

@@ -36,4 +36,8 @@ public interface IQuery extends IFormat {
      * @return True if the query is empty false if not
      */
     boolean isEmpty();
+
+    boolean haveId();
+
+    String toStringIdQuery();
 }

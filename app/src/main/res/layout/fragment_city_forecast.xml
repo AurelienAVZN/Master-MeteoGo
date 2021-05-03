@@ -1,26 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.main.fragment.CityForecastFragment">
+    android:background="@color/white"
+    android:backgroundTint="@color/white"
+    tools:context=".ui.main.fragment.forecast.CityForecastFragment">
 
-    <!-- TODO: Update blank fragment layout -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="horizontal">
+        android:orientation="vertical">
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:text="@string/hello_blank_fragment"
-            android:textColor="#00BCD4" />
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="2dp">
+
+            <ImageView
+                android:id="@+id/refreshForecast"
+                android:layout_width="43dp"
+                android:layout_height="45dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:src="@drawable/refresh"
+                android:layout_marginLeft="16dp"/>
+
+            <TextView
+                android:id="@+id/cityForecast"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                android:layout_weight="1"
+                android:text="@string/stringEmpty"
+                android:textColor="@color/blue"
+                android:textSize="24sp" />
+
+            <ImageView
+                android:id="@+id/favorisForecast"
+                android:layout_width="43dp"
+                android:layout_height="45dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:src="@drawable/starempty"
+                android:layout_marginRight="16dp"/>
+        </LinearLayout>
 
         <FrameLayout
+            android:id="@+id/recyclerForecast"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
+            android:layout_height="match_parent"
+            android:background="@color/white"
+            android:backgroundTint="@color/white">
         </FrameLayout>
 
     </LinearLayout>

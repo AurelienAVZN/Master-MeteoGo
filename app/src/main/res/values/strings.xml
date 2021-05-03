@@ -1,10 +1,41 @@
 <resources>
-    <string name="app_name">WheaterApp</string>
-    <string name="tab_text_1">Météo du jour</string>
-    <string name="tab_text_2">5 prochains jours</string>
+    <string name="app_name">MeteoGo</string>
     <string name="page_title">Météo</string>
+
+    <!--MENU-->
     <string name="favorite_title">Favoris</string>
     <string name="search_title">Rechercher</string>
-    <!-- TODO: Remove or change this placeholder text -->
+    <string name="options">Options</string>
+    <string name="profil">Profil</string>
+    <string name="exit">Exit</string>
+    <!--MENU-->
+
+    <!--DIVERS-->
+    <string name="stringEmpty"></string>
+    <string name="description">Ceci est une description</string>
+    <!--DIVERS-->
+
+    <!--CURRENT WEATHER STRING-->
+    <string name="temp_ressenti">Température ressentie</string>
+    <string name="humidity">Humidité</string>
+    <string name="windspeed">Vitesse du vent</string>
+    <string name="visibility">Visibilité</string>
+    <string name="pressure">Pression de l\'air</string>
+    <string name="imgcontent">Représente le temps actuel</string>
+    <!--CURRENT WEATHER STRING-->
+
+    <!--HOME ACTIVITY STRING-->
+    <string name="tab_text_1">Météo du jour</string>
+    <string name="tab_text_2">5 prochains jours</string>
+    <!--HOME ACTIVITY STRING-->
+
+    <!--FAVORIS ACTIVITY STRING-->
+    <string name="favorisTitle">FAVORIS</string>
+    <!--FAVORIS ACTIVITY STRING-->
+
+    <!--SEARCH ACTIVITY STRING-->
+    <string name="searchTitle">MES RECHERCHES</string>
+    <!--SEARCH ACTIVITY STRING-->
+
     <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

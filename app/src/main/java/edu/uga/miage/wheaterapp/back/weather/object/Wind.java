@@ -1,6 +1,8 @@
 package edu.uga.miage.wheaterapp.back.weather.object;
 
-public class Wind {
+import java.io.Serializable;
+
+public class Wind implements Serializable {
     private float deg;
     private float speed;
 

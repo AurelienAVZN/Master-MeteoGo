@@ -20,8 +20,6 @@ public class JsonHelper {
 
     public static WeatherResponse JsonToWeather(JsonObject json){ return (WeatherResponse)JsonToObject(json, WeatherResponse.class); }
 
-    public static WeatherQuery JsonToWeatherQuery(JsonObject json){ return (WeatherQuery)JsonToObject(json, WeatherQuery.class); }
-
     public static JsonObject parseStream(InputStream stream) { return parseString(StringHelper.streamToString(stream)); }
 
     public static JsonObject objectToJson(Object object){
@@ -49,6 +47,11 @@ public class JsonHelper {
         try{ result = new Gson().fromJson(json, typeObject); }
         catch (JsonSyntaxException jse){ LogHelper.Error("Erreur lors de la serialisation du Json !", jse); }
         return result;
+    }
+
+    public static String objectToJsonString(Object object){
+        Gson gson = new Gson();
+        return gson.toJson(object);
     }
 
     public static Object JsonStringToObject(String jsonString, Class typeObject){

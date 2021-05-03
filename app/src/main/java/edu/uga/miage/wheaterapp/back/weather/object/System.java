@@ -1,6 +1,8 @@
 package edu.uga.miage.wheaterapp.back.weather.object;
 
-public class System {
+import java.io.Serializable;
+
+public class System implements Serializable {
     private int type; private int id;
     private float message; private String country;
     private int sunrise; private int sunset;

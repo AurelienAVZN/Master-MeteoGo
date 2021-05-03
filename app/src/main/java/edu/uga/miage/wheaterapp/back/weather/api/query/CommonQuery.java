@@ -8,11 +8,12 @@ import edu.uga.miage.wheaterapp.back.weather.enumeration.ExcludeOptions;
 import edu.uga.miage.wheaterapp.back.weather.enumeration.UnitOptions;
 
 public abstract class CommonQuery implements IQuery {
+    private int id;
     private String town = null; private String stateCode = null; private String cityCode = null;
     private double longitude = 0.0d; private double latitude = 0.0d;
-    private UnitOptions units = null; private ExcludeOptions excludes = null;
+    private UnitOptions units = UnitOptions.METRIC;
 
-    public CommonQuery(UnitOptions units, ExcludeOptions excludeOptions){ this.excludes = excludes; this.units = units; }
+    public CommonQuery(int id){this.id = id;}
 
     public CommonQuery(double longitude, double latitude){ this.longitude = longitude; this.latitude = latitude; }
 
@@ -21,12 +22,10 @@ public abstract class CommonQuery implements IQuery {
     }
 
     public CommonQuery(String town, String stateCode, String cityCode, UnitOptions units){
-        this(units, null); this.town = town;
-        this.stateCode = stateCode; this.cityCode = cityCode;
+        this.town = town;this.stateCode = stateCode; this.cityCode = cityCode;
     }
 
     public CommonQuery(double longitude, double latitude, UnitOptions units){
-        this(units, null);
         this.longitude = longitude; this.latitude = latitude;
     }
 
@@ -42,11 +41,14 @@ public abstract class CommonQuery implements IQuery {
     public String toStringQuery(){
         String result = null;
         if(!isEmpty()){
-            if(!StringHelper.listIsNullOrWhiteSpace(cityCode, stateCode, town)) result = concatCityData() + "&appid=";
-            else result = longitude + "," + latitude + "&appid=";
+            if(!StringHelper.listIsNullOrWhiteSpace(cityCode, stateCode, town)) result = "q=" + concatCityData() + "&appid=";
+            else result = "q=" + longitude + "," + latitude + "&appid=";
         }
         return result;
     }
+
+    @Override
+    public String toStringIdQuery(){return "id=" + id + "&appId=";}
 
     @Override
     public boolean isEmpty() {
@@ -54,6 +56,11 @@ public abstract class CommonQuery implements IQuery {
         if(StringHelper.listIsNullOrWhiteSpace(cityCode, stateCode, town)) result = (longitude == 0.0d && latitude == 0.0d);
         return result;
     }
+
+    @Override
+    public boolean haveId(){ return id != 0;}
+
+    public String getUnitString(){ return units.getCode();}
 
     public abstract JsonObject toJson();
 

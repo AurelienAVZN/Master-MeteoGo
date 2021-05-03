@@ -6,15 +6,22 @@ import androidx.fragment.app.FragmentTransaction;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
+import android.widget.ImageView;
+
 import edu.uga.miage.wheaterapp.R;
-import edu.uga.miage.wheaterapp.ui.main.fragment.FavoriteFragment;
+import edu.uga.miage.wheaterapp.ui.main.fragment.favoris.FavoriteFragment;
 
 public class FavorisActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_favoris);
-        setTitle("Favoris"); initFragment();
+        initFragment();
+        ImageView returnFavoris = findViewById(R.id.returnFavoris);
+        returnFavoris.setOnClickListener(v -> {
+            returnFavoris.setColorFilter(0x44000000);
+            goToHome();
+        });
     }
 
     @Override
@@ -24,6 +31,7 @@ public class FavorisActivity extends AppCompatActivity {
         final Handler handler = new Handler();
         handler.postDelayed(() -> {
             Intent intent = new Intent(FavorisActivity.this, HomeActivity.class);
+            intent.putExtra("activityName", "FavorisActivity");
             startActivity(intent);
         }, 50L);
     }

@@ -7,6 +7,7 @@ import edu.uga.miage.wheaterapp.back.tools.logger.LogHelper;
 import edu.uga.miage.wheaterapp.back.tools.support.JsonHelper;
 import edu.uga.miage.wheaterapp.back.tools.support.StringHelper;
 import edu.uga.miage.wheaterapp.back.tools.http.HttpHelper;
+import edu.uga.miage.wheaterapp.back.weather.api.query.CommonQuery;
 import edu.uga.miage.wheaterapp.back.weather.api.response.ForecastResponse;
 import edu.uga.miage.wheaterapp.back.weather.api.response.WeatherResponse;
 
@@ -22,25 +23,24 @@ import edu.uga.miage.wheaterapp.back.weather.api.response.WeatherResponse;
  */
 public final class WeatherRoutes {
     private static String apiBase = "http://api.openweathermap.org/data/2.5/weather?q=";
-    private static String apiOneCall = "https://api.openweathermap.org/data/2.5/onecall";
-    private static String apiDaily16 = "https://api.openweathermap.org/data/2.5/forecast/daily?q=";
     private static final String WEATHER_API_ID = "c03eaf8d897dda83b4b78f0eba552ea2";
     private static final String DEFAULT_CITY = "Grenoble";
     private static final String DEFAULT_COUNTRY = "fr";
 
-    private static JsonObject GETAPI(IQuery query){
+    private static JsonObject GETAPI(CommonQuery query){
         HttpURLConnection http = null;
-        if(!query.isEmpty()) http = HttpHelper.httpRequest(query.toStringQuery() + WEATHER_API_ID);
+        if(!query.isEmpty()) http = HttpHelper.httpRequest(query.toStringQuery() + WEATHER_API_ID + "&units=" + query.getUnitString());
+        else if(query.haveId()) http = HttpHelper.httpRequest(query.toStringIdQuery() + WEATHER_API_ID + "&units=" + query.getUnitString());
         else LogHelper.Warning("Query null ou vide... Annulation de la requête Http !");
         return HttpHelper.treatRequest(http);
     }
 
-    public static WeatherResponse GETCityCurrentWeather(IQuery query) {
+    public static WeatherResponse GETCityCurrentWeather(CommonQuery query) {
         JsonObject response = GETAPI(query);
         return (WeatherResponse) JsonHelper.JsonToObject(response, WeatherResponse.class);
     }
 
-    public static ForecastResponse GETCityForecast(IQuery query){
+    public static ForecastResponse GETCityForecast(CommonQuery query){
         JsonObject response = GETAPI(query);
         return (ForecastResponse)JsonHelper.JsonToObject(response, ForecastResponse.class);
     }
