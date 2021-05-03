@@ -1,14 +1,13 @@
 package edu.uga.miage.wheaterapp.ui.main.fragment.forecast;
 
 import androidx.recyclerview.widget.RecyclerView;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+import edu.uga.miage.wheaterapp.back.weather.enumeration.MeteoEnum;
 import edu.uga.miage.wheaterapp.back.weather.object.List;
-
 import edu.uga.miage.wheaterapp.R;
 
 public class ForecastRecyclerViewAdapter extends RecyclerView.Adapter<ForecastRecyclerViewAdapter.ViewHolder> {
@@ -34,6 +33,8 @@ public class ForecastRecyclerViewAdapter extends RecyclerView.Adapter<ForecastRe
         holder.mTempHoraire.setText(holder.mItem.getMain().getTemp() + "°C");
         holder.mWindForecastSpeed.setText(""+holder.mItem.getWind().getSpeed() + " m/s");
         holder.mVolPluie.setText(getAmountRain(holder.mItem));
+        MeteoEnum meteo = MeteoEnum.getCountryFromValue(holder.mItem.getWeather()[0].getMain());
+        holder.mTempImage.setImageResource(meteo.getPicture());
     }
 
     @Override

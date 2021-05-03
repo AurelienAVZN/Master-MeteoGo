@@ -15,7 +15,9 @@ import edu.uga.miage.wheaterapp.back.tools.support.StringHelper;
 import edu.uga.miage.wheaterapp.back.weather.api.response.WeatherResponse;
 import edu.uga.miage.wheaterapp.back.weather.api.retrofit.WeatherClient;
 import edu.uga.miage.wheaterapp.back.weather.api.retrofit.WeatherService;
+import edu.uga.miage.wheaterapp.back.weather.enumeration.MeteoEnum;
 import edu.uga.miage.wheaterapp.back.weather.object.Main;
+import edu.uga.miage.wheaterapp.back.weather.object.Weather;
 import edu.uga.miage.wheaterapp.back.weather.object.Wind;
 import edu.uga.miage.wheaterapp.back.weather.profilManager.Ville;
 import edu.uga.miage.wheaterapp.ui.main.activity.HomeActivity;
@@ -64,6 +66,7 @@ public class CityWeatherFragment extends Fragment {
 
     @SuppressLint("SetTextI18n")
     private void setData(){
+        MeteoEnum meteo = MeteoEnum.getCountryFromValue(getWeather().getMain());
         cityName.setText(getCityName());
         tempActuel.setText(getMain().getTemp() + "°C");
         tempMinMax.setText(getMain().getTempMin() + "°C / " + getMain().getTempMax() + "°C");
@@ -72,6 +75,7 @@ public class CityWeatherFragment extends Fragment {
         windSpeed.setText(getWind().getSpeed() + " m/s");
         airPressure.setText(""+getMain().getPressure());
         visibility.setText(""+getVisibility());
+        imgMeteo.setImageResource(meteo.getPicture());
         FavorisIconHelper.initIcon(getActivity().getApplicationContext(), favorisIcon, WeatherResponseToVille());
     }
 
@@ -97,6 +101,8 @@ public class CityWeatherFragment extends Fragment {
     private String getCityName(){ return ((HomeActivity)getActivity()).getCurrentWeather().getName(); }
 
     private int getCityId(){ return ((HomeActivity)getActivity()).getCurrentWeather().getId(); }
+
+    private Weather getWeather(){ return ((HomeActivity)getActivity()).getCurrentWeather().getWeather()[0] ;}
 
     private void refresh(){
         LogHelper.Info("Rafrachissement de la page...");

@@ -97,6 +97,8 @@ public class HomeActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
+        FileHelper.serialize("currentWeather", currentWeather, this);
+        FileHelper.serialize("forecastWeather", forecastWeather, this);
         super.onDestroy();
         //TODO Enregistrement des favoris ?
     }

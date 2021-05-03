@@ -28,7 +28,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void init(){
-        Initializer.initialize(getResources().openRawResource(R.raw.favoris), this);
+        Initializer.initialize(this);
         LogHelper.Info("Chargement de la ville intiale...");
         getWeatherData(() -> {
             CommonQuery query = new WeatherQuery(3014728);

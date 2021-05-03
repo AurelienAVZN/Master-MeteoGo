@@ -46,7 +46,7 @@ public class FileHelper {
 			oos.flush(); oos.close(); fOut.close();
 		}
 		catch (FileNotFoundException fne){ LogHelper.Error("Erreur lors de l'enregistrement des favoris", fne); }
-		catch (IOException ioe){ LogHelper.Error("Erreur lors de l'ecritures favoris", ioe); }
+		catch (IOException ioe){ LogHelper.Error("Erreur lors de l'ecritures favoris", ioe); ioe.printStackTrace();}
 		return result;
 	}
 
