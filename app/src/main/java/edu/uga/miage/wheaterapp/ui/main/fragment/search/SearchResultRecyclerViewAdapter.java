@@ -19,6 +19,7 @@ import java.util.Locale;
 public class SearchResultRecyclerViewAdapter extends RecyclerView.Adapter<SearchResultRecyclerViewAdapter.ViewHolder> {
 
     private final List<Ville> mValues;
+    private List<Ville> oldList;
 
     public SearchResultRecyclerViewAdapter(List<Ville> items) {
         mValues = items;
@@ -51,7 +52,12 @@ public class SearchResultRecyclerViewAdapter extends RecyclerView.Adapter<Search
         charText = charText.toLowerCase(Locale.getDefault());
         List<Ville> filteredList = new ArrayList<>();
         if(mValues.size() != 0){
-
+            for(Ville v: mValues){
+                if(v.getName().startsWith(charText) || v.getName().contains(charText)){
+                    filteredList.add(v);
+                    //TODO
+                }
+            }
             notifyDataSetChanged();
         }
     }
