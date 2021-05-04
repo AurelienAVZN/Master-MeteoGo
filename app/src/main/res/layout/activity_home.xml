@@ -32,8 +32,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:background="@color/blue"
-                    android:backgroundTint="@color/blue"
+                    android:background="@color/blueClair"
+                    android:backgroundTint="@color/blueClair"
                     android:text="Current"
                     android:textColor="@color/white" />
 
@@ -42,8 +42,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:background="@color/blue"
-                    android:backgroundTint="@color/blue"
+                    android:background="@color/blueClair"
+                    android:backgroundTint="@color/blueClair"
                     android:text="Forecast"
                     android:textColor="@color/white" />
 
