@@ -1,11 +1,9 @@
 package edu.uga.miage.wheaterapp.ui.main.activity;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 import android.annotation.SuppressLint;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -14,15 +12,12 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.widget.Button;
 import android.widget.Toast;
-
 import edu.uga.miage.wheaterapp.R;
 import edu.uga.miage.wheaterapp.back.tools.logger.LogHelper;
 import edu.uga.miage.wheaterapp.back.tools.support.FileHelper;
 import edu.uga.miage.wheaterapp.back.tools.support.StringHelper;
-import edu.uga.miage.wheaterapp.back.weather.api.response.ForecastResponse;
-import edu.uga.miage.wheaterapp.back.weather.api.response.WeatherResponse;
-import edu.uga.miage.wheaterapp.back.weather.api.retrofit.WeatherClient;
-import edu.uga.miage.wheaterapp.back.weather.api.retrofit.WeatherService;
+import edu.uga.miage.wheaterapp.back.weather.api.response.*;
+import edu.uga.miage.wheaterapp.back.weather.api.retrofit.*;
 import edu.uga.miage.wheaterapp.back.weather.profilManager.Profil;
 import edu.uga.miage.wheaterapp.back.weather.profilManager.Ville;
 import edu.uga.miage.wheaterapp.ui.main.fragment.forecast.CityForecastFragment;
@@ -64,6 +59,15 @@ public class HomeActivity extends AppCompatActivity {
     protected void onPause() {
         FileHelper.serialize("currentWeather", currentWeather, this);
         FileHelper.serialize("forecastWeather", forecastWeather, this);
+        int countBackStack = getSupportFragmentManager().getBackStackEntryCount();
+        if(countBackStack > 0){
+            String lastBackStack = getSupportFragmentManager().getBackStackEntryAt((countBackStack-1)).getName();
+            if(lastBackStack != null){
+                if(lastBackStack.equals("searchresult") || lastBackStack.equals("currentWeather") || lastBackStack.equals("init")) {
+                    getSupportFragmentManager().popBackStack();
+                }
+            }
+        }
         super.onPause();
     }
 
@@ -118,14 +122,21 @@ public class HomeActivity extends AppCompatActivity {
     public void setForecastWeather(ForecastResponse forecastWeather){ this.forecastWeather = forecastWeather;}
 
     private void initFragment(){
+        FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();
         CityWeatherFragment cityWeatherFragment = CityWeatherFragment.newInstance();
-        changedFragment(cityWeatherFragment, false);
+        fragmentTransaction.replace(R.id.fragmentMainContainer, cityWeatherFragment);
+        if(getSupportFragmentManager().getBackStackEntryCount() > 0) fragmentTransaction.addToBackStack("init");
+        fragmentTransaction.commit();
     }
 
     private void changedFragment(Fragment fragment, boolean addToBackStack){
+        changedFragment(fragment, addToBackStack, null);
+    }
+
+    private void changedFragment(Fragment fragment, boolean addToBackStack, String title){
         FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();
         fragmentTransaction.replace(R.id.fragmentMainContainer, fragment);
-        if(addToBackStack)fragmentTransaction.addToBackStack(null);
+        if(addToBackStack)fragmentTransaction.addToBackStack(title);
         fragmentTransaction.commit();
     }
 
@@ -142,7 +153,7 @@ public class HomeActivity extends AppCompatActivity {
         Button forecastButton = findViewById(R.id.forecastButton);
         currentButton.setOnClickListener(v -> {
             CityWeatherFragment currentWeather = new CityWeatherFragment();
-            changedFragment(currentWeather, true);
+            changedFragment(currentWeather, true, "currentWeather");
         });
         forecastButton.setOnClickListener(v -> {
             CityForecastFragment forecastWeather = new CityForecastFragment();
@@ -163,7 +174,7 @@ public class HomeActivity extends AppCompatActivity {
                 if(response.isSuccessful() && response.body() != null){
                     setCurrentWeather(response.body());
                     CityWeatherFragment currentWeather = new CityWeatherFragment();
-                    changedFragment(currentWeather, true);
+                    changedFragment(currentWeather, true, "searchresult");
                 }
                 else LogHelper.Warning("(CurrentWeather) Oops something wrong !");
             }
