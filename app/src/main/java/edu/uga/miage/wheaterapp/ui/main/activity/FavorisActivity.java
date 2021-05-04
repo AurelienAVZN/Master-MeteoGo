@@ -3,14 +3,12 @@ package edu.uga.miage.wheaterapp.ui.main.activity;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
-
 import android.app.ActivityManager;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.widget.ImageView;
-
 import edu.uga.miage.wheaterapp.R;
 import edu.uga.miage.wheaterapp.ui.main.fragment.favoris.FavoriteFragment;
 import edu.uga.miage.wheaterapp.ui.main.service.SaveService;

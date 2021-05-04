@@ -5,12 +5,12 @@ import edu.uga.miage.wheaterapp.R;
 public enum CountryEnum {
     FRANCE("FR", "France", R.drawable.france),
     ESPAGNE("ES", "Espagne", R.drawable.espagne),
-    TCHEQUE("CZ", "République Tchèque", R.drawable.france), //TODO METTE DRAPEAU UNKNOW
-    ANGLETERRE("EN", "Angleterre", R.drawable.france), //TODO METTE DRAPEAU UNKNOW
-    CROATIE("HR", "Croatie", R.drawable.france), //TODO METTE DRAPEAU UNKNOW
-    JAPAN("JA", "Japon", R.drawable.france), //TODO METTE DRAPEAU UNKNOW
-    PORTUGAL("PT", "Portugal", R.drawable.france), //TODO METTE DRAPEAU UNKNOW
-    UNKNOW("UKN", "Unknow", R.drawable.france); //TODO METTE DRAPEAU UNKNOW
+    TCHEQUE("CZ", "République Tchèque", R.drawable.unknow),
+    ANGLETERRE("EN", "Angleterre", R.drawable.angleterre),
+    CROATIE("HR", "Croatie", R.drawable.unknow),
+    JAPAN("JA", "Japon", R.drawable.unknow),
+    PORTUGAL("PT", "Portugal", R.drawable.unknow),
+    UNKNOW("UKN", "Unknow", R.drawable.unknow);
 
     private String code;
     private String libelle;
