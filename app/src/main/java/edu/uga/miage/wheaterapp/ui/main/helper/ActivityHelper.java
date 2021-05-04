@@ -8,6 +8,7 @@ import android.os.Handler;
 
 import androidx.appcompat.app.AlertDialog;
 import edu.uga.miage.wheaterapp.R;
+import edu.uga.miage.wheaterapp.back.weather.profilManager.Profil;
 
 public final class ActivityHelper {
     public static void exitApp(Activity activity, Context context){
@@ -17,6 +18,7 @@ public final class ActivityHelper {
         builder.setMessage("Voulez-vous quitter l'application ?").setCancelable(true)
                 .setPositiveButton("Oui", (dialog, which) -> {
                     //TODO Faire sauvegarde favoris/profil
+                    Profil.getInstance().save(context);
                     activity.finishAffinity();
                     System.exit(0);
                 })

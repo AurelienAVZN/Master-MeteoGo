@@ -4,6 +4,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 import android.annotation.SuppressLint;
+import android.app.ActivityManager;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -24,6 +26,7 @@ import edu.uga.miage.wheaterapp.ui.main.fragment.forecast.CityForecastFragment;
 import edu.uga.miage.wheaterapp.ui.main.fragment.CityWeatherFragment;
 import edu.uga.miage.wheaterapp.ui.main.fragment.search.SearchFragment;
 import edu.uga.miage.wheaterapp.ui.main.helper.ActivityHelper;
+import edu.uga.miage.wheaterapp.ui.main.service.SaveService;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -47,9 +50,13 @@ public class HomeActivity extends AppCompatActivity {
 
     @Override
     protected void onResume() {
+
         if(currentWeather == null || forecastWeather == null){
             currentWeather = (WeatherResponse)FileHelper.deserialize("currentWeather", this);
             forecastWeather = (ForecastResponse)FileHelper.deserialize("forecastWeather", this);
+        }
+        if(!isMyServiceRunning(SaveService.class)){
+            startService(new Intent(getBaseContext(), SaveService.class));
         }
         initFragment();
         super.onResume();
@@ -203,5 +210,15 @@ public class HomeActivity extends AppCompatActivity {
                 System.out.print(StringHelper.throwableToString(t));
             }
         });
+    }
+
+    private boolean isMyServiceRunning(Class<?> serviceClass) {
+        ActivityManager manager = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
+        for (ActivityManager.RunningServiceInfo service : manager.getRunningServices(Integer.MAX_VALUE)) {
+            if (serviceClass.getName().equals(service.service.getClassName())) {
+                return true;
+            }
+        }
+        return false;
     }
 }

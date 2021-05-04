@@ -14,6 +14,7 @@ import edu.uga.miage.wheaterapp.back.weather.api.query.WeatherQuery;
 import edu.uga.miage.wheaterapp.back.weather.api.response.*;
 import edu.uga.miage.wheaterapp.ui.main.activity.HomeActivity;
 import edu.uga.miage.wheaterapp.ui.main.helper.ActivityHelper;
+import edu.uga.miage.wheaterapp.ui.main.service.SaveService;
 
 public class MainActivity extends AppCompatActivity {
     private WeatherResponse weatherResponse;
@@ -32,14 +33,7 @@ public class MainActivity extends AppCompatActivity {
         LogHelper.Info("Chargement de la ville intiale...");
         weatherResponse = Initializer.loadingCurrentWeather();
         forecastResponse = Initializer.loadingForecastWeather();
-        /*getWeatherData(() -> {
-            CommonQuery query = new WeatherQuery(3014728);
-            weatherResponse = WeatherRoutes.GETCityCurrentWeather(query);
-        });
-        getWeatherData(() -> {
-            CommonQuery query = new ForecastQuery(3014728);
-            forecastResponse = WeatherRoutes.GETCityForecast(query);
-        });*/
+        startService(new Intent(getBaseContext(), SaveService.class));
     }
 
     private Runnable changeActivity(){
@@ -58,16 +52,5 @@ public class MainActivity extends AppCompatActivity {
         super.onBackPressed();
         finishAffinity();
         System.exit(0);
-    }
-
-    private void getWeatherData(Runnable runnable){
-        Thread thread = new Thread(runnable);
-        thread.setDaemon(true); thread.start();
-        try{
-            //ONLY FOR DEBUG
-            thread.join();
-            //thread.join(1000);
-        }
-        catch (InterruptedException e) { LogHelper.Error("Erreur lors de l'attente du Thread" + thread.getName(), e);}
     }
 }
