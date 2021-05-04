@@ -25,7 +25,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         final Handler handler = new Handler();
-        handler.postDelayed(changeActivity(), 2000L);
+        handler.postDelayed(changeActivity(), 1000L);
     }
 
     private void init(){
