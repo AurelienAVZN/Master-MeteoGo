@@ -10,6 +10,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import edu.uga.miage.wheaterapp.R;
 import edu.uga.miage.wheaterapp.ui.main.fragment.favoris.FavoriteFragment;
+import edu.uga.miage.wheaterapp.ui.main.helper.ActivityHelper;
 import edu.uga.miage.wheaterapp.ui.main.service.SaveService;
 
 public class FavorisActivity extends AppCompatActivity {
@@ -23,7 +24,7 @@ public class FavorisActivity extends AppCompatActivity {
 
     @Override
     protected void onResume() {
-        if(!isMyServiceRunning(SaveService.class)){
+        if(!ActivityHelper.isMyServiceRunning(this, SaveService.class)){
             startService(new Intent(getBaseContext(), SaveService.class));
         }
         super.onResume();
@@ -41,12 +42,8 @@ public class FavorisActivity extends AppCompatActivity {
         }, 50L);
     }
 
-    private void initFragment(){ changedFragment(new FavoriteFragment()); }
-
-    private void changedFragment(Fragment fragment){
-        FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();
-        fragmentTransaction.replace(R.id.fragmentFavorisContainer, fragment);
-        fragmentTransaction.commit();
+    private void initFragment(){
+        ActivityHelper.changedFragment(this, new FavoriteFragment(), R.id.fragmentFavorisContainer);
     }
 
     private boolean isMyServiceRunning(Class<?> serviceClass) {
