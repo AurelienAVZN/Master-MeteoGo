@@ -25,8 +25,8 @@
     <!--CURRENT WEATHER STRING-->
 
     <!--HOME ACTIVITY STRING-->
-    <string name="tab_text_1">Météo du jour</string>
-    <string name="tab_text_2">5 prochains jours</string>
+    <string name="currentWeather">Météo du jour</string>
+    <string name="forecastWeather">5 prochains jours</string>
     <!--HOME ACTIVITY STRING-->
 
     <!--FAVORIS ACTIVITY STRING-->
