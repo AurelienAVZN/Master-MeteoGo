@@ -34,7 +34,7 @@
                     android:layout_weight="1"
                     android:background="@color/blueClair"
                     android:backgroundTint="@color/blueClair"
-                    android:text="Current"
+                    android:text="@string/currentWeather"
                     android:textColor="@color/white" />
 
                 <Button
@@ -44,7 +44,7 @@
                     android:layout_weight="1"
                     android:background="@color/blueClair"
                     android:backgroundTint="@color/blueClair"
-                    android:text="Forecast"
+                    android:text="@string/forecastWeather"
                     android:textColor="@color/white" />
 
             </LinearLayout>

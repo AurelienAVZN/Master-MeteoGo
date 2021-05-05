@@ -26,8 +26,8 @@ public class SaveService extends Service {
     @Override
     public void onDestroy() {
         Profil.getInstance().save(getBaseContext());
-        super.onDestroy();
         LogHelper.Info("SaveService Destroyed");
+        super.onDestroy();
     }
 
     @Override
