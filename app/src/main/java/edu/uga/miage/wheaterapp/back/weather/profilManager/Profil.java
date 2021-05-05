@@ -16,16 +16,13 @@ import edu.uga.miage.wheaterapp.back.weather.api.response.WeatherResponse;
  */
 public class Profil implements Serializable {
     private static final int NBHISTOMAX = 50;
-    private static final String FILENAME = "favoris";
+    private static final String FILENAMEFAVORIS = "favoris";
+    private static final String FILENAMEHISTO = "historique";
     private static volatile Profil instance = null;
     private Favoris favoris;
     private List<Ville> histoVilles;
 
     private Profil(){ this.favoris = new Favoris(); this.histoVilles = new ArrayList<>();}
-
-    private Profil(Favoris favoris){ this.favoris = favoris; this.histoVilles = new ArrayList<>();}
-
-    private Profil(Favoris favoris, List<Ville> histoVilles){ this.favoris = favoris; this.histoVilles = histoVilles;}
 
     public static Profil getInstance(){
         if(Profil.instance == null){
@@ -41,11 +38,15 @@ public class Profil implements Serializable {
 
     public Favoris getFavoris(){ return favoris; }
 
+    private void setFavoris(Favoris favoris){ this.favoris = favoris;}
+
     public List<Ville> getHistoVilles(){ return histoVilles; }
 
+    public void setHistoVilles(List<Ville> histoVilles){ this.histoVilles = histoVilles; }
+
+    //Si la ville est déjà present dans la liste ou la supprimer pour la mettre à la fin (mise à jour)
     public void addHistoVille(Ville ville){
-        //Si la ville est déjà present dans la liste ou la supprimer pour la mettre à la fin (mise à jour)
-        if(histoVilles.contains(ville)) histoVilles.remove(ville);
+        histoVilles.remove(ville);
         histoVilles.add(ville);
     }
 
@@ -74,13 +75,20 @@ public class Profil implements Serializable {
     public boolean deleteFavorisById(Ville ville){return favoris.deleteFavorisById(ville);}
 
     public static Profil load(Context context){
-        Favoris favoris = (Favoris)FileHelper.deserialize(FILENAME, context);
-        if(favoris == null) instance = new Profil();
-        else instance = new Profil(favoris);
+        Favoris favoris = (Favoris)FileHelper.deserialize(FILENAMEFAVORIS, context);
+        List<Ville> histoVilles = (List<Ville>)FileHelper.deserialize(FILENAMEHISTO, context);
+        instance = new Profil();
+        if(favoris != null) instance.setFavoris(favoris);
+        if(histoVilles != null) instance.setHistoVilles(histoVilles);
         return instance;
     }
 
-    public boolean save(Context context){ return FileHelper.serialize(FILENAME, favoris, context); }
+    public boolean save(Context context){
+        boolean result = false;
+        result = FileHelper.serialize(FILENAMEFAVORIS, favoris, context);
+        result = FileHelper.serialize(FILENAMEHISTO, histoVilles, context);
+        return result;
+    }
 
     public class Favoris implements Serializable {
 
