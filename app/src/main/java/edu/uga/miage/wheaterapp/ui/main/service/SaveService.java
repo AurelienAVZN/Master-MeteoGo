@@ -3,12 +3,12 @@ package edu.uga.miage.wheaterapp.ui.main.service;
 import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;
-
 import edu.uga.miage.wheaterapp.back.tools.logger.LogHelper;
 import edu.uga.miage.wheaterapp.back.weather.profilManager.Profil;
 
 public class SaveService extends Service {
     public SaveService() {
+
     }
 
     @Override
@@ -19,7 +19,7 @@ public class SaveService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        LogHelper.Info("ClearFromRecentService Service Started");
+        LogHelper.Info("SaveService Started");
         return START_NOT_STICKY;
     }
 
@@ -27,12 +27,12 @@ public class SaveService extends Service {
     public void onDestroy() {
         Profil.getInstance().save(getBaseContext());
         super.onDestroy();
-        LogHelper.Info("ClearFromRecentService Service Destroyed");
+        LogHelper.Info("SaveService Destroyed");
     }
 
     @Override
     public void onTaskRemoved(Intent rootIntent) {
-        LogHelper.Info("ClearFromRecentService END");
+        LogHelper.Info("SaveService END");
         stopSelf();
     }
 }

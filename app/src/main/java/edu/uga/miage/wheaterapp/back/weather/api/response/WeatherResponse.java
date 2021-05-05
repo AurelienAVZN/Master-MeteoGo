@@ -1,7 +1,6 @@
 package edu.uga.miage.wheaterapp.back.weather.api.response;
 
 import java.io.Serializable;
-
 import edu.uga.miage.wheaterapp.back.weather.object.Point;
 import edu.uga.miage.wheaterapp.back.weather.object.*;
 import edu.uga.miage.wheaterapp.back.weather.object.System;

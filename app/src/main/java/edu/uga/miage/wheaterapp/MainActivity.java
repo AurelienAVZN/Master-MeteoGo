@@ -5,15 +5,9 @@ import android.os.Bundle;
 import android.os.Handler;
 import androidx.appcompat.app.AppCompatActivity;
 import edu.uga.miage.wheaterapp.back.Initializer;
-import edu.uga.miage.wheaterapp.back.Interfaces.IQuery;
 import edu.uga.miage.wheaterapp.back.tools.logger.LogHelper;
-import edu.uga.miage.wheaterapp.back.weather.WeatherRoutes;
-import edu.uga.miage.wheaterapp.back.weather.api.query.CommonQuery;
-import edu.uga.miage.wheaterapp.back.weather.api.query.ForecastQuery;
-import edu.uga.miage.wheaterapp.back.weather.api.query.WeatherQuery;
 import edu.uga.miage.wheaterapp.back.weather.api.response.*;
 import edu.uga.miage.wheaterapp.ui.main.activity.HomeActivity;
-import edu.uga.miage.wheaterapp.ui.main.helper.ActivityHelper;
 import edu.uga.miage.wheaterapp.ui.main.service.SaveService;
 
 public class MainActivity extends AppCompatActivity {
@@ -29,7 +23,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void init(){
-        Initializer.initialize(this, weatherResponse, forecastResponse);
+        Initializer.initialize(this);
         LogHelper.Info("Chargement de la ville intiale...");
         weatherResponse = Initializer.loadingCurrentWeather();
         forecastResponse = Initializer.loadingForecastWeather();

@@ -1,11 +1,16 @@
 package edu.uga.miage.wheaterapp.ui.main.fragment.forecast;
 
 import androidx.recyclerview.widget.RecyclerView;
+
+import android.annotation.SuppressLint;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+
+import org.jetbrains.annotations.NotNull;
+
 import edu.uga.miage.wheaterapp.back.weather.enumeration.MeteoEnum;
 import edu.uga.miage.wheaterapp.back.weather.object.List;
 import edu.uga.miage.wheaterapp.R;
@@ -18,14 +23,14 @@ public class ForecastRecyclerViewAdapter extends RecyclerView.Adapter<ForecastRe
         mValues = items;
     }
 
-    @Override
+    @Override @NotNull
     public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.fragment_forecast, parent, false);
         return new ViewHolder(view);
     }
 
-    @Override
+    @Override @SuppressLint("SetTextI18n")
     public void onBindViewHolder(final ViewHolder holder, int position) {
         holder.mItem = mValues.get(position);
         holder.mDateJour.setText(cutDate(1, holder.mItem.getDtTxt()));
@@ -71,15 +76,15 @@ public class ForecastRecyclerViewAdapter extends RecyclerView.Adapter<ForecastRe
 
         public ViewHolder(View view) {
             super(view); mView = view;
-            mDateJour = (TextView) view.findViewById(R.id.dateJour);
-            mHoraireJour = (TextView) view.findViewById(R.id.horaireJour);
-            mTempHoraire = (TextView) view.findViewById(R.id.tempHoraire);
-            mVolPluie = (TextView) view.findViewById(R.id.volPluie);
-            mWindForecastSpeed = (TextView) view.findViewById(R.id.windForecastSpeed);
-            mTempImage = (ImageView) view.findViewById(R.id.tempImage);
+            mDateJour = view.findViewById(R.id.dateJour);
+            mHoraireJour = view.findViewById(R.id.horaireJour);
+            mTempHoraire = view.findViewById(R.id.tempHoraire);
+            mVolPluie = view.findViewById(R.id.volPluie);
+            mWindForecastSpeed = view.findViewById(R.id.windForecastSpeed);
+            mTempImage = view.findViewById(R.id.tempImage);
         }
 
-        @Override
+        @Override @NotNull
         public String toString() { return super.toString(); }
     }
 }

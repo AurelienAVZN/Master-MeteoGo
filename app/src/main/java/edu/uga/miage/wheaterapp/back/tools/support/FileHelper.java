@@ -14,6 +14,7 @@ import edu.uga.miage.wheaterapp.back.tools.logger.LogHelper;
 
 public class FileHelper {
 
+	@Deprecated
 	public static String getRootPath() {
 		File f = null;
 		try { f = new File(""); }

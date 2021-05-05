@@ -2,7 +2,6 @@ package edu.uga.miage.wheaterapp.back.weather;
 
 import com.google.gson.JsonObject;
 import java.net.HttpURLConnection;
-import edu.uga.miage.wheaterapp.back.Interfaces.IQuery;
 import edu.uga.miage.wheaterapp.back.tools.logger.LogHelper;
 import edu.uga.miage.wheaterapp.back.tools.support.JsonHelper;
 import edu.uga.miage.wheaterapp.back.tools.support.StringHelper;
@@ -22,7 +21,7 @@ import edu.uga.miage.wheaterapp.back.weather.api.response.WeatherResponse;
  * @version 1.0
  */
 public final class WeatherRoutes {
-    private static String apiBase = "http://api.openweathermap.org/data/2.5/weather?q=";
+    private static final String apiBase = "http://api.openweathermap.org/data/2.5/weather?q=";
     private static final String WEATHER_API_ID = "c03eaf8d897dda83b4b78f0eba552ea2";
     private static final String DEFAULT_CITY = "Grenoble";
     private static final String DEFAULT_COUNTRY = "fr";
@@ -47,7 +46,7 @@ public final class WeatherRoutes {
 
     @Deprecated
     public static JsonObject GETCityCurrentWeather(String town) {
-        HttpURLConnection http = null;
+        HttpURLConnection http;
         if(StringHelper.isNullOrWhiteSpace(town)){
             LogHelper.Info("Champ town vide ! Chargement de la ville par defaut...");
             http = HttpHelper.httpRequest(apiBase + DEFAULT_CITY + "," + DEFAULT_COUNTRY + "&appid=" + WEATHER_API_ID);

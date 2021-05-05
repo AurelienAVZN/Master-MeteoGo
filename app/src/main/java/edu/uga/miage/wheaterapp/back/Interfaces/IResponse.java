@@ -7,4 +7,5 @@ package edu.uga.miage.wheaterapp.back.Interfaces;
  * @version 1.0
  */
 public interface IResponse extends IFormat {
+    //TODO
 }

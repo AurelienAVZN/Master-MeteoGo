@@ -1,9 +1,7 @@
 package edu.uga.miage.wheaterapp.back;
 
 import android.content.Context;
-
 import java.util.concurrent.atomic.AtomicReference;
-
 import edu.uga.miage.wheaterapp.back.tools.logger.LogHelper;
 import edu.uga.miage.wheaterapp.back.weather.WeatherRoutes;
 import edu.uga.miage.wheaterapp.back.weather.api.query.CommonQuery;
@@ -14,7 +12,7 @@ import edu.uga.miage.wheaterapp.back.weather.api.response.WeatherResponse;
 import edu.uga.miage.wheaterapp.back.weather.profilManager.Profil;
 
 public class Initializer {
-    public static void initialize(Context context, WeatherResponse weatherResponse, ForecastResponse forecastResponse){
+    public static void initialize(Context context){
         LogHelper.Info("Lancement de l'initialisation...");
         loadingFavoris(context);
     }
@@ -23,7 +21,6 @@ public class Initializer {
         Thread favorisThread = new Thread(() -> {
             LogHelper.Info("Chargement des favoris...");
             Profil.load(context);
-            LogHelper.Info("Chargement des favoris reussi !");
         });
         favorisThread.setDaemon(true);
         favorisThread.start();

@@ -8,7 +8,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
-import android.widget.ImageView;
 import edu.uga.miage.wheaterapp.R;
 import edu.uga.miage.wheaterapp.ui.main.fragment.favoris.FavoriteFragment;
 import edu.uga.miage.wheaterapp.ui.main.service.SaveService;
@@ -19,11 +18,7 @@ public class FavorisActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_favoris);
         initFragment();
-        ImageView returnFavoris = findViewById(R.id.returnFavoris);
-        returnFavoris.setOnClickListener(v -> {
-            returnFavoris.setColorFilter(0x44000000);
-            goToHome();
-        });
+        findViewById(R.id.returnFavoris).setOnClickListener(v -> goToHome());
     }
 
     @Override
@@ -46,15 +41,11 @@ public class FavorisActivity extends AppCompatActivity {
         }, 50L);
     }
 
-    private void initFragment(){
-        FavoriteFragment favoriteFragment = new FavoriteFragment();
-        changedFragment(favoriteFragment, false);
-    }
+    private void initFragment(){ changedFragment(new FavoriteFragment()); }
 
-    private void changedFragment(Fragment fragment, boolean addToBackStack){
+    private void changedFragment(Fragment fragment){
         FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();
-        fragmentTransaction.replace(R.id.fragmentFavorisContainer, fragment); //
-        if(addToBackStack)fragmentTransaction.addToBackStack(null);
+        fragmentTransaction.replace(R.id.fragmentFavorisContainer, fragment);
         fragmentTransaction.commit();
     }
 

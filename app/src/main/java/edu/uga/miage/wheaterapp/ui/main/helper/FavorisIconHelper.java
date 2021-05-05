@@ -2,9 +2,7 @@ package edu.uga.miage.wheaterapp.ui.main.helper;
 
 import android.content.Context;
 import android.widget.ImageView;
-
 import androidx.core.content.ContextCompat;
-
 import edu.uga.miage.wheaterapp.back.weather.profilManager.Profil;
 import edu.uga.miage.wheaterapp.back.weather.profilManager.Ville;
 

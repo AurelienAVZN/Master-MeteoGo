@@ -1,13 +1,9 @@
 package edu.uga.miage.wheaterapp.back.weather.profilManager;
 
 import android.content.Context;
-import android.widget.Toast;
-
-import java.io.File;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-
 import edu.uga.miage.wheaterapp.back.tools.logger.LogHelper;
 import edu.uga.miage.wheaterapp.back.tools.support.FileHelper;
 import edu.uga.miage.wheaterapp.back.weather.api.response.WeatherResponse;
@@ -78,13 +74,13 @@ public class Profil implements Serializable {
     public boolean deleteFavorisById(Ville ville){return favoris.deleteFavorisById(ville);}
 
     public static Profil load(Context context){
-        Favoris favoris = (Favoris)FileHelper.deserialize("favoris", context);
+        Favoris favoris = (Favoris)FileHelper.deserialize(FILENAME, context);
         if(favoris == null) instance = new Profil();
         else instance = new Profil(favoris);
         return instance;
     }
 
-    public boolean save(Context context){ return FileHelper.serialize("favoris", favoris, context); }
+    public boolean save(Context context){ return FileHelper.serialize(FILENAME, favoris, context); }
 
     public class Favoris implements Serializable {
 

@@ -52,11 +52,7 @@ public class HttpHelper {
                 http.disconnect(); //TODO Ajouter log mais avant optimiser l'utilisation de l'instance
             }
         }
-        catch (Exception e){
-            //LogHelper.Error("Erreur lors du traitement de la requete http !", e);
-            LogHelper.Error("Erreur lors du traitement de la requete http !");
-            e.printStackTrace();
-        }
+        catch (Exception e){ LogHelper.Error("Erreur lors du traitement de la requete http !", e); }
         return result;
     }
 }

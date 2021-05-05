@@ -69,7 +69,7 @@ public class HomeActivity extends AppCompatActivity {
         int countBackStack = getSupportFragmentManager().getBackStackEntryCount();
         if(countBackStack > 0){
             String lastBackStack = getSupportFragmentManager().getBackStackEntryAt((countBackStack-1)).getName();
-            if(lastBackStack != null){
+            if(!StringHelper.isNullOrEmpty(lastBackStack)){
                 if(lastBackStack.equals("searchresult") || lastBackStack.equals("currentWeather") || lastBackStack.equals("init")) {
                     getSupportFragmentManager().popBackStack();
                 }
@@ -80,8 +80,7 @@ public class HomeActivity extends AppCompatActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.main_menu, menu);
+        getMenuInflater().inflate(R.menu.main_menu, menu);
         return true;
     }
 
@@ -112,7 +111,6 @@ public class HomeActivity extends AppCompatActivity {
         FileHelper.serialize("forecastWeather", forecastWeather, this);
         getIntent().putExtra("activityName", "HomeActivity");
         super.onDestroy();
-        //TODO Enregistrement des favoris ?
     }
 
     public WeatherResponse getCurrentWeather(){ return currentWeather; }
@@ -122,7 +120,8 @@ public class HomeActivity extends AppCompatActivity {
     public void setCurrentWeather(WeatherResponse currentWeather){
         this.currentWeather = currentWeather;
         Profil.getInstance().addHistoVille(
-                new Ville(currentWeather.getId(), currentWeather.getName(), currentWeather.getSys().getCountry())
+                new Ville(currentWeather.getId(), currentWeather.getName(),
+                        currentWeather.getSys().getCountry())
         );
     }
 
@@ -130,8 +129,7 @@ public class HomeActivity extends AppCompatActivity {
 
     private void initFragment(){
         FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();
-        CityWeatherFragment cityWeatherFragment = CityWeatherFragment.newInstance();
-        fragmentTransaction.replace(R.id.fragmentMainContainer, cityWeatherFragment);
+        fragmentTransaction.replace(R.id.fragmentMainContainer, CityWeatherFragment.newInstance());
         if(getSupportFragmentManager().getBackStackEntryCount() > 0) fragmentTransaction.addToBackStack("init");
         fragmentTransaction.commit();
     }
@@ -158,14 +156,8 @@ public class HomeActivity extends AppCompatActivity {
     private void initButton(){
         Button currentButton = findViewById(R.id.currentButton);
         Button forecastButton = findViewById(R.id.forecastButton);
-        currentButton.setOnClickListener(v -> {
-            CityWeatherFragment currentWeather = new CityWeatherFragment();
-            changedFragment(currentWeather, true, "currentWeather");
-        });
-        forecastButton.setOnClickListener(v -> {
-            CityForecastFragment forecastWeather = new CityForecastFragment();
-            changedFragment(forecastWeather, true);
-        });
+        currentButton.setOnClickListener(v -> changedFragment(new CityWeatherFragment(), true, "currentWeather"));
+        forecastButton.setOnClickListener(v -> changedFragment(new CityForecastFragment(), true));
     }
 
     public void searchWeather(String name){
@@ -215,9 +207,7 @@ public class HomeActivity extends AppCompatActivity {
     private boolean isMyServiceRunning(Class<?> serviceClass) {
         ActivityManager manager = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
         for (ActivityManager.RunningServiceInfo service : manager.getRunningServices(Integer.MAX_VALUE)) {
-            if (serviceClass.getName().equals(service.service.getClassName())) {
-                return true;
-            }
+            if (serviceClass.getName().equals(service.service.getClassName())) return true;
         }
         return false;
     }

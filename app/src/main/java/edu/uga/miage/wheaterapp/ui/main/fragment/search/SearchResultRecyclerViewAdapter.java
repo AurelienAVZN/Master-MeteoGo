@@ -73,9 +73,9 @@ public class SearchResultRecyclerViewAdapter extends RecyclerView.Adapter<Search
         public ViewHolder(View view) {
             super(view);
             mView = view;
-            mIdView = (TextView) view.findViewById(R.id.cityNameHisto);
-            mContentView = (TextView) view.findViewById(R.id.cityDetailsHisto);
-            flagView = (ImageView) view.findViewById(R.id.FlagHisto);
+            mIdView = view.findViewById(R.id.cityNameHisto);
+            mContentView = view.findViewById(R.id.cityDetailsHisto);
+            flagView = view.findViewById(R.id.FlagHisto);
         }
 
         @Override

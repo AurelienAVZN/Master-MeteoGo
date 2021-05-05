@@ -41,11 +41,9 @@ public class CityWeatherFragment extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) { super.onCreate(savedInstanceState); }
 
-    @SuppressLint("SetTextI18n")
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_city_weather, container, false);
-        //RECUPERATION DES ELEMENTS DANS LA VUE
         favorisIcon = view.findViewById(R.id.addToFavoris);
         cityName = view.findViewById(R.id.villename);
         tempMinMax = view.findViewById(R.id.tempminmax);
@@ -57,8 +55,6 @@ public class CityWeatherFragment extends Fragment {
         windSpeed = view.findViewById(R.id.windSpeed);
         visibility = view.findViewById(R.id.visibilty);
         airPressure = view.findViewById(R.id.airPressure);
-
-        //TRAITEMENT SUR LES ELEMENTS
         if(((HomeActivity)getActivity()).getCurrentWeather() != null) setData();
         setClickListeners();
         return view;
@@ -71,7 +67,7 @@ public class CityWeatherFragment extends Fragment {
         tempActuel.setText(getMain().getTemp() + "°C");
         tempMinMax.setText(getMain().getTempMin() + "°C / " + getMain().getTempMax() + "°C");
         tempRessentie.setText(getMain().getFeelsLike()+"°C");
-        humidity.setText(""+getMain().getHumidity()+"%");
+        humidity.setText(getMain().getHumidity()+"%");
         windSpeed.setText(getWind().getSpeed() + " m/s");
         airPressure.setText(""+getMain().getPressure());
         visibility.setText(""+getVisibility());

@@ -2,18 +2,15 @@ package edu.uga.miage.wheaterapp.ui.main.fragment.forecast;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
-
-import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-
 import java.util.ArrayList;
+import java.util.Objects;
 
 import edu.uga.miage.wheaterapp.R;
 import edu.uga.miage.wheaterapp.back.tools.logger.LogHelper;
@@ -22,7 +19,6 @@ import edu.uga.miage.wheaterapp.back.weather.api.response.ForecastResponse;
 import edu.uga.miage.wheaterapp.back.weather.api.retrofit.WeatherClient;
 import edu.uga.miage.wheaterapp.back.weather.api.retrofit.WeatherService;
 import edu.uga.miage.wheaterapp.back.weather.object.List;
-import edu.uga.miage.wheaterapp.back.weather.profilManager.Profil;
 import edu.uga.miage.wheaterapp.back.weather.profilManager.Ville;
 import edu.uga.miage.wheaterapp.ui.main.activity.HomeActivity;
 import edu.uga.miage.wheaterapp.ui.main.helper.FavorisIconHelper;
@@ -47,11 +43,9 @@ public class CityForecastFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_city_forecast, container, false);
-        //RECUPERATION DES ELEMENTS DANS LA VUE
         favorisIcon = view.findViewById(R.id.favorisForecast);
         refreshIcon = view.findViewById(R.id.refreshForecast);
         cityName = view.findViewById(R.id.cityForecast);
-        //TRAITEMENT SUR LES ELEMENTS
         if(((HomeActivity)getActivity()).getForecastWeather() != null) setData();
         setClickListeners(); initFragment();
         return view;
@@ -63,9 +57,9 @@ public class CityForecastFragment extends Fragment {
     }
 
     private void changedFragment(Fragment fragment){
-        FragmentTransaction fragmentTransaction = getActivity().getSupportFragmentManager().beginTransaction();
-        fragmentTransaction.replace(R.id.recyclerForecast, fragment);
-        fragmentTransaction.commit();
+        FragmentTransaction fragmentTransaction =
+                Objects.requireNonNull(getActivity()).getSupportFragmentManager().beginTransaction();
+        fragmentTransaction.replace(R.id.recyclerForecast, fragment).commit();
     }
 
     private void setData(){
